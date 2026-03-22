@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Glide Music — Rhythm Flight</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- UI Overlay -->
+    <div id="ui-overlay">
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active">
+            <div class="start-content">
+                <h1 class="game-title">GLIDE</h1>
+                <p class="game-subtitle">rhythm in the sky</p>
+                <div id="drop-zone" class="drop-zone">
+                    <div class="drop-zone-content">
+                        <svg class="music-icon" viewBox="0 0 24 24" width="48" height="48">
+                            <path fill="currentColor" d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+                        </svg>
+                        <p>Drop MP3 here</p>
+                        <span>or click to browse</span>
+                    </div>
+                    <input type="file" id="audio-input" accept="audio/*" hidden>
+                </div>
+                <div id="track-info" class="track-info hidden">
+                    <span id="track-name"></span>
+                    <button id="btn-start" class="btn-glow">▶ PLAY</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- HUD -->
+        <div id="hud" class="screen">
+            <div class="hud-top">
+                <div class="hud-score">
+                    <div class="score-label">SCORE</div>
+                    <div id="score-value" class="score-value">0</div>
+                </div>
+                <div class="hud-combo">
+                    <div id="combo-value" class="combo-value"></div>
+                    <div id="combo-label" class="combo-label"></div>
+                </div>
+                <div class="hud-info">
+                    <div id="bpm-display" class="bpm-display">-- BPM</div>
+                    <div id="accuracy-display" class="accuracy-display">0%</div>
+                </div>
+            </div>
+            <div class="hud-center">
+                <div id="hit-feedback" class="hit-feedback"></div>
+            </div>
+            <div class="hud-bottom">
+                <div id="trick-set" class="trick-set"></div>
+                <div id="progress-bar" class="progress-bar">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="screen">
+            <div class="results-content">
+                <h2 class="results-title">FLIGHT COMPLETE</h2>
+                <div class="results-stats">
+                    <div class="stat">
+                        <div class="stat-value" id="result-score">0</div>
+                        <div class="stat-label">Score</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="result-combo">0</div>
+                        <div class="stat-label">Max Combo</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="result-accuracy">0%</div>
+                        <div class="stat-label">Accuracy</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="result-tricks">0</div>
+                        <div class="stat-label">Tricks</div>
+                    </div>
+                </div>
+                <div class="results-grade" id="result-grade">S</div>
+                <button id="btn-retry" class="btn-glow">↻ RETRY</button>
+                <button id="btn-new" class="btn-glow btn-secondary">♫ NEW TRACK</button>
+            </div>
+        </div>
+
+        <!-- Pause Overlay -->
+        <div id="pause-overlay" class="pause-overlay">
+            <div class="pause-content">
+                <h2 class="pause-title">PAUSED</h2>
+                <p class="pause-hint">Press ESC or P to resume</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gesture Canvas -->
+    <canvas id="gesture-canvas"></canvas>
+
+    <!-- Three.js -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.171.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.171.0/examples/jsm/"
+        }
+    }
+    </script>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
